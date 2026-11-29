@@ -13,9 +13,7 @@ import { sampleTransactions } from "./data/sampleTransactions";
 import "./App.css";
 
 function App() {
-  const [input, setInput] = useState(
-    JSON.stringify(sampleTransactions, null, 2)
-  );
+  const [transactions, setTransactions] = useState(sampleTransactions);
 
   const [output, setOutput] = useState(null);
   const [error, setError] = useState("");
@@ -23,8 +21,6 @@ function App() {
   function handleProcess() {
     try {
       setError("");
-
-      const transactions = JSON.parse(input);
 
       const result = resolveTransactions(transactions);
 
@@ -36,10 +32,7 @@ function App() {
   }
 
   function handleLoadSample() {
-    setInput(
-      JSON.stringify(sampleTransactions, null, 2)
-    );
-
+    setTransactions(sampleTransactions);
     setOutput(null);
     setError("");
   }
@@ -69,8 +62,8 @@ function App() {
       <Header />
 
       <TransactionInput
-        input={input}
-        setInput={setInput}
+        transactions={transactions}
+        setTransactions={setTransactions}
         onProcess={handleProcess}
         onLoadSample={handleLoadSample}
         error={error}
